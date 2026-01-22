@@ -9,9 +9,15 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "daisyui": "^5.5.14",
+    "dayjs": "^1.11.19",
+    "firebase": "^12.8.0",
+    "framer-motion": "^12.26.2",
+    "lucide-react": "^0.562.0",
     "next": "16.1.1",
     "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react-dom": "19.2.3",
+    "sweetalert2": "^11.26.17"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
