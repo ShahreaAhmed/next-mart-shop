@@ -12,7 +12,7 @@ export default function AllProductPage() {
   useEffect(() => {
     async function fetchProducts() {
       const res = await fetch(
-        "http://localhost:5000/products"
+        "https://smart-choice-shop-server-side.vercel.app/products",
       );
       const data = await res.json();
       setProducts(data);
@@ -23,7 +23,7 @@ export default function AllProductPage() {
   const filteredProducts = products.filter(
     (product) =>
       product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      product.description.toLowerCase().includes(searchTerm.toLowerCase())
+      product.description.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
   return (
@@ -56,10 +56,10 @@ export default function AllProductPage() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-       {filteredProducts.map((product) => (
-  <ProductCard key={product._id} product={product} />
-))}
-        
+        {filteredProducts.map((product) => (
+          <ProductCard key={product._id} product={product} />
+        ))}
+
         {filteredProducts.length === 0 && (
           <p className="col-span-4 text-center text-gray-500">
             No products found.

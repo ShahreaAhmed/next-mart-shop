@@ -25,7 +25,6 @@ export default function Page() {
 
   const [galleryInput, setGalleryInput] = useState("");
 
-
   const addGalleryImage = () => {
     if (galleryInput.trim() !== "") {
       setFormData((prev) => ({
@@ -35,7 +34,6 @@ export default function Page() {
       setGalleryInput("");
     }
   };
-
 
   const removeGalleryImage = (indexToRemove) => {
     setFormData((prev) => ({
@@ -71,20 +69,25 @@ export default function Page() {
 
     const payload = {
       ...formData,
-      created_at: formData.created_at ? new Date(formData.created_at).toISOString() : new Date().toISOString(),
+      created_at: formData.created_at
+        ? new Date(formData.created_at).toISOString()
+        : new Date().toISOString(),
       available: Number(formData.available),
       original_price: Number(formData.original_price),
       price: Number(formData.price),
     };
 
     try {
-      const res = await fetch("http://localhost:5000/products", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const res = await fetch(
+        "https://smart-choice-shop-server-side.vercel.app/products",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(payload),
         },
-        body: JSON.stringify(payload),
-      });
+      );
 
       const result = await res.json();
 
@@ -145,7 +148,9 @@ export default function Page() {
 
         {/* Slug */}
         <div className="flex flex-col">
-          <label className="font-semibold text-sm mb-1">Slug (Auto-generated)</label>
+          <label className="font-semibold text-sm mb-1">
+            Slug (Auto-generated)
+          </label>
           <input
             type="text"
             name="slug"
@@ -238,7 +243,9 @@ export default function Page() {
 
         {/* --- DYNAMIC GALLERY SECTION --- */}
         <div className="flex flex-col">
-          <label className="font-semibold text-sm mb-1">Add Gallery Images</label>
+          <label className="font-semibold text-sm mb-1">
+            Add Gallery Images
+          </label>
           <div className="flex gap-2">
             <input
               type="text"
@@ -255,7 +262,7 @@ export default function Page() {
               Add
             </button>
           </div>
-          
+
           {/* Gallery Preview List */}
           <div className="flex flex-wrap gap-2 mt-3 p-2 bg-gray-50 rounded-lg min-h-[50px]">
             {formData.gallery.length > 0 ? (
@@ -276,7 +283,9 @@ export default function Page() {
                 </div>
               ))
             ) : (
-              <span className="text-xs text-gray-400 italic">No gallery images added.</span>
+              <span className="text-xs text-gray-400 italic">
+                No gallery images added.
+              </span>
             )}
           </div>
         </div>
@@ -296,7 +305,9 @@ export default function Page() {
 
         {/* Stock */}
         <div className="flex flex-col">
-          <label className="font-semibold text-sm mb-1">Available Quantity</label>
+          <label className="font-semibold text-sm mb-1">
+            Available Quantity
+          </label>
           <input
             type="number"
             name="available"
@@ -326,7 +337,9 @@ export default function Page() {
 
         {/* Pricing */}
         <div className="flex flex-col">
-          <label className="font-semibold text-sm mb-1">Original Price ($)</label>
+          <label className="font-semibold text-sm mb-1">
+            Original Price ($)
+          </label>
           <input
             type="number"
             name="original_price"
@@ -339,7 +352,9 @@ export default function Page() {
         </div>
 
         <div className="flex flex-col">
-          <label className="font-semibold text-sm mb-1">Discount Price ($)</label>
+          <label className="font-semibold text-sm mb-1">
+            Discount Price ($)
+          </label>
           <input
             type="number"
             name="price"
@@ -373,7 +388,10 @@ export default function Page() {
             checked={formData.featured}
             onChange={handleChange}
           />
-          <label htmlFor="featured" className="font-semibold text-sm cursor-pointer">
+          <label
+            htmlFor="featured"
+            className="font-semibold text-sm cursor-pointer"
+          >
             Mark as Featured Product
           </label>
         </div>
