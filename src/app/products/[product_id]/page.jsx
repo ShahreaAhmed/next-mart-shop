@@ -15,7 +15,7 @@ export default async function Page({ params }) {
 
   // Data Fetching
   const res = await fetch(
-    `https://next-mart-shop-server-side1.vercel.app/next-mart-shop/${product_id}`,
+    `/api/next-mart-shop/${product_id}`,
     { cache: "no-store" },
   );
   const data = await res.json();

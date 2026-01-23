@@ -12,7 +12,7 @@ export default function AllProductPage() {
   useEffect(() => {
     async function fetchProducts() {
       const res = await fetch(
-        "https://next-mart-shop-server-side1.vercel.app/products",
+        "/api/products",
         { cache: "no-store" },
       );
       const data = await res.json();
