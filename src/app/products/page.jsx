@@ -12,7 +12,8 @@ export default function AllProductPage() {
   useEffect(() => {
     async function fetchProducts() {
       const res = await fetch(
-        "https://smart-choice-shop-server-side.vercel.app/products",
+        "https://next-mart-shop-server-side1.vercel.app/products",
+        { cache: "no-store" },
       );
       const data = await res.json();
       setProducts(data);

@@ -79,7 +79,7 @@ export default function Page() {
 
     try {
       const res = await fetch(
-        "https://smart-choice-shop-server-side.vercel.app/products",
+        "https://next-mart-shop-server-side1.vercel.app/products",
         {
           method: "POST",
           headers: {

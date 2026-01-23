@@ -7,7 +7,7 @@ export default function Footer() {
         
         {/* Brand */}
         <div>
-          <img className=' w-30 drop-shadow-white' src="/appLogo1.png" alt="" />
+          {/* <img className=' w-30 drop-shadow-white' src="/appLogo1.png" alt="" /> */}
           <p className="text-gray-400 text-sm leading-6">
             Next Mart is your trusted marketplace to find premium products at the best price. Fast delivery, secure payments & top-notch customer service.
           </p>
