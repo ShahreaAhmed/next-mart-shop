@@ -15,7 +15,7 @@ export default async function Page({ params }) {
 
   // Data Fetching
   const res = await fetch(
-    `/api/next-mart-shop/${product_id}`,
+    `https://next-mart-shop-server.onrender.com/next-mart-shop/${product_id}`,
     { cache: "no-store" },
   );
   const data = await res.json();

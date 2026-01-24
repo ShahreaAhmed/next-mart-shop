@@ -79,7 +79,7 @@ export default function Page() {
 
     try {
       const res = await fetch(
-        "/api/products",
+        "https://next-mart-shop-server.onrender.com/products",
         {
           method: "POST",
           headers: {

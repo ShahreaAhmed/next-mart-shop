@@ -12,7 +12,7 @@ export default function AllProductPage() {
   useEffect(() => {
     async function fetchProducts() {
       const res = await fetch(
-        "/api/products",
+        "https://next-mart-shop-server.onrender.com/products",
         { cache: "no-store" },
       );
       const data = await res.json();
